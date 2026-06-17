@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林曜辰 | 互動式個人電子名片</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="orb-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand" href="#home" data-i18n="brand">林曜辰</a>
+    <nav class="nav-links" aria-label="主選單">
+      <a href="#about" data-i18n="navAbout">關於</a>
+      <a href="#work" data-i18n="navWork">事蹟</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+    <div class="actions">
+      <button class="pill-button" id="lang-toggle" type="button" aria-label="切換語言">EN</button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切換深淺色主題">
+        <span class="sun"></span>
+        <span class="moon"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-i18n="heroEyebrow">數位產品設計師 / 前端實驗者</p>
+        <h1 class="hero-title reveal" data-i18n="heroTitle">把冷冰冰的介面，做成會呼吸的體驗。</h1>
+        <p class="hero-text reveal" data-i18n="heroText">我是林曜辰，熱衷互動設計、聲音合成、攝影與資料視覺化。喜歡把複雜資訊整理成漂亮、快速、讓人願意停留的網站。</p>
+        <div class="hero-tags reveal">
+          <span data-i18n="tagOne">網頁動畫</span>
+          <span data-i18n="tagTwo">創意程式</span>
+          <span data-i18n="tagThree">產品思維</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="portrait-card">
+          <canvas id="portrait-canvas" width="720" height="900" aria-label="抽象人物影像"></canvas>
+          <div class="floating-chip chip-one" data-i18n="chipOne">98% 好奇心</div>
+          <div class="floating-chip chip-two" data-i18n="chipTwo">12 個個人專案</div>
+          <div class="scanline"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-band" aria-label="興趣跑馬燈">
+      <div class="marquee-track">
+        <span data-i18n="marqueeOne">介面動態</span><span data-i18n="marqueeTwo">生成藝術</span><span data-i18n="marqueeThree">AI 工具</span><span data-i18n="marqueeFour">城市攝影</span><span data-i18n="marqueeFive">爵士鋼琴</span>
+        <span data-i18n="marqueeOneClone">介面動態</span><span data-i18n="marqueeTwoClone">生成藝術</span><span data-i18n="marqueeThreeClone">AI 工具</span><span data-i18n="marqueeFourClone">城市攝影</span><span data-i18n="marqueeFiveClone">爵士鋼琴</span>
+      </div>
+    </section>
+
+    <section class="section split" id="about">
+      <div>
+        <p class="eyebrow reveal" data-i18n="aboutEyebrow">關於我</p>
+        <h2 class="section-title reveal" data-i18n="aboutTitle">一個介於設計、工程與故事之間的人。</h2>
+      </div>
+      <div class="about-grid">
+        <article class="glass-card reveal">
+          <span class="card-number">01</span>
+          <h3 data-i18n="aboutCardOneTitle">專長</h3>
+          <p data-i18n="aboutCardOneText">擅長建立設計系統、互動原型、響應式版面與微動畫，習慣從使用者任務反推介面節奏。</p>
+        </article>
+        <article class="glass-card reveal">
+          <span class="card-number">02</span>
+          <h3 data-i18n="aboutCardTwoTitle">個性</h3>
+          <p data-i18n="aboutCardTwoText">冷靜但很愛玩，能在白板前拆問題，也能在凌晨三點調一個剛剛好的 easing。</p>
+        </article>
+        <article class="glass-card reveal">
+          <span class="card-number">03</span>
+          <h3 data-i18n="aboutCardThreeTitle">興趣</h3>
+          <p data-i18n="aboutCardThreeText">底片攝影、合成器、城市散步、咖啡豆研究，以及把日常資料做成奇怪但好看的圖。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-heading">
+        <p class="eyebrow reveal" data-i18n="workEyebrow">事蹟與計畫</p>
+        <h2 class="section-title reveal" data-i18n="workTitle">一些虛構但很像真的亮點。</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <span>2026</span>
+          <h3 data-i18n="workOneTitle">推出 Aurora Desk</h3>
+          <p data-i18n="workOneText">一套以情緒與專注度調整色彩的個人儀表板，入選 Taipei Indie Interface Showcase。</p>
+        </article>
+        <article class="timeline-item reveal">
+          <span>2025</span>
+          <h3 data-i18n="workTwoTitle">完成 30 天互動實驗</h3>
+          <p data-i18n="workTwoText">每天發布一個使用 Canvas、Web Audio 或資料動畫的小作品，累積超過 80,000 次瀏覽。</p>
+        </article>
+        <article class="timeline-item reveal">
+          <span>2024</span>
+          <h3 data-i18n="workThreeTitle">設計 FlowBank App</h3>
+          <p data-i18n="workThreeText">替虛構金融科技產品建立原型，把新手匯款流程從 7 步縮短為 3 步。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section stats-section">
+      <div class="stat reveal">
+        <strong data-count="42">0</strong>
+        <span data-i18n="statOne">完成原型</span>
+      </div>
+      <div class="stat reveal">
+        <strong data-count="18">0</strong>
+        <span data-i18n="statTwo">公開演講</span>
+      </div>
+      <div class="stat reveal">
+        <strong data-count="9">0</strong>
+        <span data-i18n="statThree">跨域專案</span>
+      </div>
+      <div class="stat reveal">
+        <strong data-count="128">0</strong>
+        <span data-i18n="statFour">收藏靈感截圖</span>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="contact-copy reveal">
+        <p class="eyebrow" data-i18n="contactEyebrow">聯絡我</p>
+        <h2 class="section-title" data-i18n="contactTitle">有很怪、很美、很難的點子嗎？一起把它做出來。</h2>
+      </div>
+      <div class="contact-panel reveal">
+        <a href="mailto:yochen.demo@example.com">yochen.demo@example.com</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn / yochen-lin</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram / @yochen.lab</a>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub / yochencode</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
